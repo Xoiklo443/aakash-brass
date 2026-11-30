@@ -1,0 +1,17 @@
+{
+  "name": "shree-aakash-bhairab-brass-traders",
+  "version": "1.0.0",
+  "description": "Website and admin dashboard for Shree Aakash Bhairab Brass Traders",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch server.js",
+    "setup": "node scripts/setup.js",
+    "reset-admin": "node --disable-warning=ExperimentalWarning scripts/reset-admin.js",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/*.test.js\""
+  }
+}

@@ -1,0 +1,29 @@
+# Production setup with automatic HTTPS.
+#   1. Point your domain's DNS A record at this server.
+#   2. Create a file named .env next to this one containing:  DOMAIN=www.example.com
+#      (optionally ADMIN_PASSWORD=...)
+#   3. docker compose up -d
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      SITE_URL: https://${DOMAIN:?Set DOMAIN in .env}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      STORAGE_LIMIT_MB: ${STORAGE_LIMIT_MB:-5120}
+    volumes:
+      - appdata:/data
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on: [app]
+volumes:
+  appdata:
+  caddy_data:

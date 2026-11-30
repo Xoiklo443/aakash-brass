@@ -1,0 +1,20 @@
+# Render.com blueprint: New → Blueprint → select this repository. Needs a paid instance because it uses a persistent disk.
+services:
+  - type: web
+    name: aakash-bhairab-brass
+    runtime: docker
+    plan: starter
+    healthCheckPath: /healthz
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 5
+    envVars:
+      - key: DATA_DIR
+        value: /data
+      - key: STORAGE_LIMIT_MB
+        value: "4500"
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: SITE_URL
+        sync: false
